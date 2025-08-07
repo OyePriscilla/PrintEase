@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintEase - Effortless Printing. Expert Support.</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .section-padding {
+            padding: 4rem 1rem; /* Responsive padding */
+        }
+        @media (min-width: 768px) {
+            .section-padding {
+                padding: 6rem 2rem;
+            }
+        }
+        .btn-primary {
+            @apply bg-blue-600 text-white px-8 py-3 rounded-full shadow-lg hover:bg-blue-700 transition duration-300 ease-in-out transform hover:scale-105;
+        }
+        .btn-secondary {
+            @apply bg-white text-blue-600 border border-blue-600 px-6 py-2 rounded-full hover:bg-blue-50 transition duration-300 ease-in-out;
+        }
+        /* Custom modal styles */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 90%;
+            width: 500px;
+            text-align: center;
+            position: relative;
+        }
+        .close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            color: #aaa;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .order-list-container {
+            max-height: 200px; /* Limit height for scrollability */
+            overflow-y: auto; /* Enable vertical scrolling */
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            background-color: #f8fafc;
+        }
+        .order-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #cbd5e1;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md py-4 px-6 md:px-12 fixed w-full z-50">
+        <nav class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold text-blue-700">PrintEase</a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="text-gray-600 hover:text-blue-700 transition duration-200">Home</a>
+                <a href="#services" class="text-gray-600 hover:text-blue-700 transition duration-200">Services</a>
+                <a href="#consultation" class="text-gray-600 hover:text-blue-700 transition duration-200">Consultation</a>
+                <a href="#about" class="text-gray-600 hover:text-blue-700 transition duration-200">About Us</a>
+                <a href="#contact" class="text-gray-600 hover:text-blue-700 transition duration-200">Contact</a>
+                <!-- User Authentication Section -->
+                <div id="auth-section" class="flex space-x-4 items-center">
+                    <button id="signin-btn" class="text-blue-600 hover:text-blue-800 font-medium">Sign In</button>
+                    <button id="signup-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition duration-200">Sign Up</button>
+                </div>
+                <div id="user-section" class="hidden flex items-center space-x-4">
+                    <span id="user-email" class="text-gray-700 font-medium"></span>
+                    <button id="signout-btn" class="text-red-600 hover:text-red-800 font-medium">Sign Out</button>
+                </div>
+            </div>
+            <button class="md:hidden text-gray-600 text-2xl" id="mobile-menu-button">
+                &#9776; <!-- Hamburger icon -->
+            </button>
+        </nav>
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white z-50 flex flex-col items-center justify-center space-y-8 transform -translate-x-full transition-transform duration-300 ease-in-out">
+            <button class="absolute top-6 right-6 text-gray-600 text-4xl" id="close-mobile-menu">&times;</button>
+            <a href="#home" class="text-gray-800 text-2xl hover:text-blue-700" onclick="hideMobileMenu()">Home</a>
+            <a href="#services" class="text-gray-800 text-2xl hover:text-blue-700" onclick="hideMobileMenu()">Services</a>
+            <a href="#consultation" class="text-gray-800 text-2xl hover:text-blue-700" onclick="hideMobileMenu()">Consultation</a>
+            <a href="#about" class="text-gray-800 text-2xl hover:text-blue-700" onclick="hideMobileMenu()">About Us</a>
+            <a href="#contact" class="text-gray-800 text-2xl hover:text-blue-700" onclick="hideMobileMenu()">Contact</a>
+            <!-- Mobile Auth Section -->
+            <div id="mobile-auth-section" class="flex flex-col space-y-4">
+                <button id="mobile-signin-btn" class="text-blue-600 hover:text-blue-800 font-medium text-xl">Sign In</button>
+                <button id="mobile-signup-btn" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition duration-200 text-xl">Sign Up</button>
+            </div>
+            <div id="mobile-user-section" class="hidden flex flex-col items-center space-y-4">
+                <span id="mobile-user-email" class="text-gray-700 font-medium text-xl"></span>
+                <button id="mobile-signout-btn" class="text-red-600 hover:text-red-800 font-medium text-xl">Sign Out</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-r from-blue-600 to-purple-600 text-white py-32 md:py-48 flex items-center justify-center text-center overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://placehold.co/1920x1080/0000FF/FFFFFF?text=UNILAG+Campus+Printing');"></div>
+        <div class="relative z-10 px-4">
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+                Effortless Printing. Expert Support.
+            </h1>
+            <p class="text-lg md:text-2xl mb-10 max-w-3xl mx-auto">
+                Your one-stop solution for all academic and technical printing needs at UNILAG.
+            </p>
+            <button class="btn-primary" onclick="showOrderModal()">Order Now</button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding bg-white">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-12">Our Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Service Card 1: Standard Printing & Binding -->
+                <div class="bg-gray-100 p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="text-blue-600 text-5xl mb-4">📄</div> <!-- Icon -->
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Standard Printing & Binding</h3>
+                    <p class="text-gray-600 mb-4">High-quality document printing, photocopying, and professional binding for all your assignments and reports.</p>
+                    <button class="btn-secondary">Learn More</button>
+                </div>
+
+                <!-- Service Card 2: Technical & Circuit Printing -->
+                <div class="bg-gray-100 p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="text-blue-600 text-5xl mb-4">⚙️</div> <!-- Icon -->
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Technical & Circuit Printing</h3>
+                    <p class="text-gray-600 mb-4">Precision printing for engineering drawings, architectural blueprints, and intricate circuit diagrams.</p>
+                    <button class="btn-secondary">Learn More</button>
+                </div>
+
+                <!-- Service Card 3: 3D Models -->
+                <div class="bg-gray-100 p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="text-blue-600 text-5xl mb-4">🧊</div> <!-- Icon -->
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">3D Models</h3>
+                    <p class="text-gray-600 mb-4">Bring your designs to life with our advanced 3D printing service for prototypes, models, and custom parts.</p>
+                    <button class="btn-secondary">Learn More</button>
+                </div>
+
+                <!-- Service Card 4: Project Design & Software Consultation -->
+                <div class="bg-gray-100 p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="text-blue-600 text-5xl mb-4">💡</div> <!-- Icon -->
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Project Design & Software Consultation</h3>
+                    <p class="text-gray-600 mb-4">Expert guidance on software like Photoshop, AutoCAD, or custom solution development for your projects.</p>
+                    <button class="btn-secondary">Book Consultation</button>
+                </div>
+
+                <!-- Service Card 5: Exercise Books -->
+                <div class="bg-gray-100 p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="text-blue-600 text-5xl mb-4">📓</div> <!-- Icon -->
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Exercise Books</h3>
+                    <p class="text-gray-600 mb-4">Custom-printed exercise books, notebooks, and academic journals for all departments and courses.</p>
+                    <button class="btn-secondary">Learn More</button>
+                </div>
+
+                <!-- Service Card 6: Souvenir Printing -->
+                <div class="bg-gray-100 p-8 rounded-xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="text-blue-600 text-5xl mb-4">🎁</div> <!-- Icon -->
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Souvenir Printing</h3>
+                    <p class="text-gray-600 mb-4">Personalized souvenirs, branded merchandise, and custom gifts for events, clubs, and personal use.</p>
+                    <button class="btn-secondary">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section-padding bg-blue-50">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-12">How It Works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="flex flex-col items-center p-6 bg-white rounded-xl shadow-lg">
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-3xl font-bold mb-4">1</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Upload & Customize</h3>
+                    <p class="text-gray-600 text-center">Easily upload your files and select your desired printing, binding, or consultation options.</p>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-white rounded-xl shadow-lg">
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-3xl font-bold mb-4">2</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Choose Delivery/Pickup</h3>
+                    <p class="text-gray-600 text-center">Select convenient delivery slots (12pm/3pm) or opt for quick campus pickup.</p>
+                </div>
+                <div class="flex flex-col items-center p-6 bg-white rounded-xl shadow-lg">
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-full flex items-center justify-center text-3xl font-bold mb-4">3</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Receive Your Order</h3>
+                    <p class="text-gray-600 text-center">Get your high-quality prints or expert consultation, hassle-free.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Section -->
+    <section id="consultation" class="section-padding bg-white">
+        <div class="container mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 text-center md:text-left">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Project Design & Software Consultation</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Stuck on a project? Need help with complex software like Photoshop, Adobe Suite, or AutoCAD? Or perhaps you need a custom technical solution built from scratch for your academic work? Our expert consultation service is here to guide you.
+                </p>
+                <p class="text-gray-600 mb-6">
+                    We provide personalized, one-on-one sessions to help you overcome technical hurdles, optimize your designs for printing, and develop innovative solutions.
+                </p>
+                <button class="btn-primary">Book Your Consultation</button>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://placehold.co/600x400/8B5CF6/FFFFFF?text=Consultation+Illustration" alt="Consultation Illustration" class="rounded-xl shadow-lg max-w-full h-auto">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section-padding bg-blue-50">
+        <div class="container mx-auto text-center max-w-4xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">About PrintEase</h2>
+            <p class="text-lg text-gray-700 mb-6">
+                Founded by **Priscilla EbunOluwa Oyebade**, PrintEase was born out of a deep understanding of the challenges UNILAG students face with traditional printing services and technical project development. Our mission is to revolutionize campus printing by combining convenience, affordability, and specialized technical support.
+            </p>
+            <p class="text-gray-600 mb-6">
+                We believe that every student deserves easy access to high-quality printing and expert guidance to bring their innovative ideas to life. PrintEase is more than just a printing service; we are your dedicated partner in academic success.
+            </p>
+            <img src="https://placehold.co/800x450/60A5FA/FFFFFF?text=UNILAG+Campus+Life" alt="UNILAG Campus Life" class="rounded-xl shadow-lg mx-auto max-w-full h-auto">
+        </div>
+    </section>
+
+    <!-- Recent Orders Section (Firebase Demo) -->
+    <section class="section-padding bg-white">
+        <div class="container mx-auto text-center max-w-3xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-8">Recent Orders (Demo)</h2>
+            <p class="text-gray-700 mb-4">This section demonstrates real-time data from our Firebase backend.</p>
+            <div id="recent-orders" class="order-list-container">
+                <p class="text-gray-500">Loading orders...</p>
+            </div>
+            <p class="text-sm text-gray-500 mt-4">
+                (Orders placed via the "Order Now" modal will appear here after a refresh or new interaction.)
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="section-padding bg-blue-50">
+        <div class="container mx-auto text-center max-w-3xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-8">Get in Touch</h2>
+            <p class="text-lg text-gray-700 mb-8">
+                Have questions or need assistance? Reach out to us!
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-8 mb-10">
+                <div class="flex items-center space-x-3">
+                    <span class="text-blue-600 text-2xl">📞</span>
+                    <span class="text-gray-700 font-medium">08036605211</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="text-blue-600 text-2xl">📧</span>
+                    <span class="text-gray-700 font-medium">oyebadepriscilla22@gmail.com</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="text-blue-600 text-2xl">📍</span>
+                    <span class="text-gray-700 font-medium">113, Ajoke Okunsanya, Ago-Okota, Lagos</span>
+                </div>
+            </div>
+            <form class="bg-gray-100 p-8 rounded-xl shadow-lg" id="contact-form">
+                <div class="mb-6">
+                    <input type="text" id="name" name="name" placeholder="Your Name" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div class="mb-6">
+                    <input type="email" id="email" name="email" placeholder="Your Email" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div class="mb-6">
+                    <textarea id="message" name="message" rows="5" placeholder="Your Message" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary w-full">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 px-6 md:px-12 text-center">
+        <div class="container mx-auto">
+            <p class="mb-4">&copy; 2025 PrintEase. All rights reserved.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#home" class="text-gray-400 hover:text-white transition duration-200">Home</a>
+                <a href="#services" class="text-gray-400 hover:text-white transition duration-200">Services</a>
+                <a href="#contact" class="text-gray-400 hover:text-white transition duration-200">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button" onclick="hideOrderModal()">&times;</span>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Start Your PrintEase Order!</h3>
+            <p class="text-gray-700 mb-6">
+                Choose the service you need to begin. For specialized technical or 3D printing, please ensure your files are ready.
+            </p>
+            <div class="flex flex-col space-y-4">
+                <button class="btn-primary py-3" onclick="selectService('Standard Printing')">Standard Printing & Binding</button>
+                <button class="btn-primary py-3" onclick="selectService('Technical Printing')">Technical & Circuit Printing</button>
+                <button class="btn-primary py-3" onclick="selectService('3D Models')">3D Models</button>
+                <button class="btn-primary py-3" onclick="selectService('Project Design & Software Consultation')">Project Design & Software Consultation</button>
+                <button class="btn-primary py-3" onclick="selectService('Exercise Books')">Exercise Books</button>
+                <button class="btn-primary py-3" onclick="selectService('Souvenir Printing')">Souvenir Printing</button>
+            </div>
+            <p class="text-sm text-gray-500 mt-6">
+                (This is a demo. Actual file upload and payment processing would be handled by a backend.)
+            </p>
+        </div>
+    </div>
+
+    <!-- Sign In Modal -->
+    <div id="signinModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button" onclick="hideSigninModal()">&times;</span>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Sign In to PrintEase</h3>
+            <form id="signin-form" class="space-y-4">
+                <div>
+                    <input type="email" id="signin-email" placeholder="Email Address" 
+                           class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div>
+                    <input type="password" id="signin-password" placeholder="Password" 
+                           class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <button type="submit" class="btn-primary w-full">Sign In</button>
+                <div id="signin-error" class="text-red-600 text-sm hidden"></div>
+                <p class="text-center text-gray-600">
+                    Don't have an account? 
+                    <button type="button" onclick="showSignupFromSignin()" class="text-blue-600 hover:underline">Sign up here</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button" onclick="hideSignupModal()">&times;</span>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Join PrintEase</h3>
+            <form id="signup-form" class="space-y-4">
+                <div>
+                    <input type="text" id="signup-name" placeholder="Full Name" 
+                           class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div>
+                    <input type="email" id="signup-email" placeholder="Email Address" 
+                           class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div>
+                    <input type="password" id="signup-password" placeholder="Password (min. 6 characters)" 
+                           class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                           minlength="6" required>
+                </div>
+                <div>
+                    <input type="password" id="signup-confirm-password" placeholder="Confirm Password" 
+                           class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <button type="submit" class="btn-primary w-full">Create Account</button>
+                <div id="signup-error" class="text-red-600 text-sm hidden"></div>
+                <p class="text-center text-gray-600">
+                    Already have an account? 
+                    <button type="button" onclick="showSigninFromSignup()" class="text-blue-600 hover:underline">Sign in here</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK Imports -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, serverTimestamp, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase configuration - YOUR ACTUAL CONFIG
+        const firebaseConfig = {
+            apiKey: "AIzaSyAHB1ePmFXvoMZp_t_d9_jFA64IUrWLR_o",
+            authDomain: "printease-bebd6.firebaseapp.com",
+            projectId: "printease-bebd6",
+            storageBucket: "printease-bebd6.firebasestorage.app",
+            messagingSenderId: "96450607080",
+            appId: "1:96450607080:web:7b15238bdc32833725565d",
+            measurementId: "G-W4M08ZEEYV"
+        };
+
+        // For Canvas environment compatibility
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'printease-bebd6';
+        const actualFirebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : firebaseConfig;
+
+        let app;
+        let db;
+        let auth;
+        let currentUser = null;
+
+        // Initialize Firebase and authenticate
+        async function initFirebase() {
+            try {
+                app = initializeApp(actualFirebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                console.log("Firebase initialized successfully");
+
+                // Listen for authentication state changes
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        currentUser = user;
+                        console.log("Firebase: User is signed in:", user.email || user.uid);
+                        updateUIForAuthenticatedUser(user);
+                        // Once authenticated, start listening for orders
+                        setupOrderListener();
+                    } else {
+                        currentUser = null;
+                        console.log("Firebase: No user signed in.");
+                        updateUIForUnauthenticatedUser();
+                        // For anonymous users, we can still show recent orders but limited functionality
+                        setupOrderListener();
+                    }
+                });
+            } catch (error) {
+                console.error("Firebase: Error initializing Firebase:", error);
+                console.log("Please check your Firebase configuration");
+            }
+        }
+
+        // Update UI for authenticated users
+        function updateUIForAuthenticatedUser(user) {
+            // Hide auth buttons, show user info
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('user-section').classList.remove('hidden');
+            document.getElementById('user-email').textContent = user.email || 'User';
+
+            // Mobile menu
+            document.getElementById('mobile-auth-section').classList.add('hidden');
+            document.getElementById('mobile-user-section').classList.remove('hidden');
+            document.getElementById('mobile-user-email').textContent = user.email || 'User';
+        }
+
+        // Update UI for unauthenticated users
+        function updateUIForUnauthenticatedUser() {
+            // Show auth buttons, hide user info
+            document.getElementById('auth-section').classList.remove('hidden');
+            document.getElementById('user-section').classList.add('hidden');
+
+            // Mobile menu
+            document.getElementById('mobile-auth-section').classList.remove('hidden');
+            document.getElementById('mobile-user-section').classList.add('hidden');
+        }
+
+        // Sign up function
+        async function signUpUser(email, password, name) {
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                
+                // Update the user's profile with their name
+                await updateProfile(user, {
+                    displayName: name
+                });
+
+                // Store additional user information in Firestore
+                await setDoc(doc(db, `artifacts/${appId}/users`, user.uid), {
+                    name: name,
+                    email: email,
+                    createdAt: serverTimestamp()
+                });
+
+                console.log("User signed up successfully:", user.email);
+                hideSignupModal();
+                return { success: true };
+            } catch (error) {
+                console.error("Sign up error:", error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Sign in function
+        async function signInUser(email, password) {
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                console.log("User signed in successfully:", user.email);
+                hideSigninModal();
+                return { success: true };
+            } catch (error) {
+                console.error("Sign in error:", error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Sign out function
+        async function signOutUser() {
+            try {
+                await signOut(auth);
+                console.log("User signed out successfully");
+            } catch (error) {
+                console.error("Sign out error:", error);
+            }
+        }
+
+        // Function to add a new order to Firestore
+        async function addOrder(serviceName) {
+            if (!db) {
+                console.error("Firestore not initialized.");
+                return;
+            }
+
+            const userId = currentUser ? currentUser.uid : 'anonymous';
+            
+            try {
+                const ordersCollectionRef = collection(db, `artifacts/${appId}/users/${userId}/orders`);
+                await addDoc(ordersCollectionRef, {
+                    service: serviceName,
+                    timestamp: serverTimestamp(),
+                    status: 'Pending',
+                    userId: userId,
+                    userEmail: currentUser ? currentUser.email : 'anonymous'
+                });
+                console.log(`Order for "${serviceName}" added to Firestore.`);
+            } catch (e) {
+                console.error("Error adding document: ", e);
+            }
+        }
+
+        // Function to set up real-time listener for orders
+        function setupOrderListener() {
+            if (!db) {
+                console.warn("Firestore not ready for order listener.");
+                return;
+            }
+
+            const userId = currentUser ? currentUser.uid : 'anonymous';
+            const ordersCollectionRef = collection(db, `artifacts/${appId}/users/${userId}/orders`);
+            const q = query(ordersCollectionRef); // You can add orderBy here if you create an index
+
+            onSnapshot(q, (snapshot) => {
+                const orders = [];
+                snapshot.forEach((doc) => {
+                    orders.push({ id: doc.id, ...doc.data() });
+                });
+                displayOrders(orders);
+            }, (error) => {
+                console.error("Error listening to orders:", error);
+            });
+        }
+
+        // Function to display orders in the UI
+        function displayOrders(orders) {
+            const recentOrdersDiv = document.getElementById('recent-orders');
+            recentOrdersDiv.innerHTML = ''; // Clear previous orders
+
+            if (orders.length === 0) {
+                recentOrdersDiv.innerHTML = '<p class="text-gray-500 text-center">No orders yet. Place one!</p>';
+                return;
+            }
+
+            // Sort orders by timestamp in descending order (most recent first)
+            orders.sort((a, b) => (b.timestamp?.toDate() || 0) - (a.timestamp?.toDate() || 0));
+
+            orders.forEach(order => {
+                const orderItem = document.createElement('div');
+                orderItem.className = 'order-item';
+                const date = order.timestamp ? new Date(order.timestamp.toDate()).toLocaleString() : 'N/A';
+                orderItem.innerHTML = `<strong>Service:</strong> ${order.service} <br> <strong>Status:</strong> ${order.status} <br> <strong>Time:</strong> ${date}`;
+                recentOrdersDiv.appendChild(orderItem);
+            });
+        }
+
+        // Initialize Firebase when the window loads
+        window.onload = function() {
+            initFirebase();
+            // Initial state for order modal
+            document.getElementById('orderModal').classList.add('hidden');
+            document.getElementById('orderModal').classList.remove('flex');
+        };
+
+        // Global functions for HTML event handlers
+        window.showOrderModal = function() {
+            // Check if user is authenticated for orders
+            if (!currentUser) {
+                showSigninModal();
+                return;
+            }
+            document.getElementById('orderModal').classList.remove('hidden');
+            document.getElementById('orderModal').classList.add('flex');
+        };
+
+        window.hideOrderModal = function() {
+            document.getElementById('orderModal').classList.add('hidden');
+            document.getElementById('orderModal').classList.remove('flex');
+        };
+
+        // Auth modal functions
+        window.showSigninModal = function() {
+            document.getElementById('signinModal').classList.remove('hidden');
+            document.getElementById('signinModal').classList.add('flex');
+        };
+
+        window.hideSigninModal = function() {
+            document.getElementById('signinModal').classList.add('hidden');
+            document.getElementById('signinModal').classList.remove('flex');
+            document.getElementById('signin-error').classList.add('hidden');
+        };
+
+        window.showSignupModal = function() {
+            document.getElementById('signupModal').classList.remove('hidden');
+            document.getElementById('signupModal').classList.add('flex');
+        };
+
+        window.hideSignupModal = function() {
+            document.getElementById('signupModal').classList.add('hidden');
+            document.getElementById('signupModal').classList.remove('flex');
+            document.getElementById('signup-error').classList.add('hidden');
+        };
+
+        window.showSignupFromSignin = function() {
+            hideSigninModal();
+            showSignupModal();
+        };
+
+        window.showSigninFromSignup = function() {
+            hideSignupModal();
+            showSigninModal();
+        };
+
+        window.selectService = function(serviceName) {
+            console.log(`User selected: ${serviceName}. Attempting to add order to Firebase.`);
+            addOrder(serviceName); // Call Firebase function
+            hideOrderModal();
+            // Provide feedback to the user without using alert()
+            const recentOrdersDiv = document.getElementById('recent-orders');
+            recentOrdersDiv.innerHTML = `<p class="text-blue-600 font-semibold text-center mb-2">Order for "${serviceName}" placed successfully!</p>` + recentOrdersDiv.innerHTML;
+        };
+
+        // Event listeners for authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            // Desktop auth buttons
+            document.getElementById('signin-btn').addEventListener('click', showSigninModal);
+            document.getElementById('signup-btn').addEventListener('click', showSignupModal);
+            document.getElementById('signout-btn').addEventListener('click', signOutUser);
+
+            // Mobile auth buttons
+            document.getElementById('mobile-signin-btn').addEventListener('click', function() {
+                hideMobileMenu();
+                showSigninModal();
+            });
+            document.getElementById('mobile-signup-btn').addEventListener('click', function() {
+                hideMobileMenu();
+                showSignupModal();
+            });
+            document.getElementById('mobile-signout-btn').addEventListener('click', signOutUser);
+
+            // Modal close button event listeners
+            document.querySelectorAll('.close-button').forEach(closeBtn => {
+                closeBtn.addEventListener('click', function() {
+                    // Close all modals
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                    });
+                    // Hide error messages
+                    document.getElementById('signin-error').classList.add('hidden');
+                    document.getElementById('signup-error').classList.add('hidden');
+                });
+            });
+
+            // Close modals when clicking outside
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.classList.add('hidden');
+                        modal.classList.remove('flex');
+                        // Hide error messages
+                        document.getElementById('signin-error').classList.add('hidden');
+                        document.getElementById('signup-error').classList.add('hidden');
+                    }
+                });
+            });
+
+            // Sign in form
+            document.getElementById('signin-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const email = document.getElementById('signin-email').value;
+                const password = document.getElementById('signin-password').value;
+                const errorDiv = document.getElementById('signin-error');
+
+                const result = await signInUser(email, password);
+                if (!result.success) {
+                    errorDiv.textContent = result.error;
+                    errorDiv.classList.remove('hidden');
+                } else {
+                    // Clear form and hide error
+                    this.reset();
+                    errorDiv.classList.add('hidden');
+                }
+            });
+
+            // Sign up form
+            document.getElementById('signup-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const name = document.getElementById('signup-name').value;
+                const email = document.getElementById('signup-email').value;
+                const password = document.getElementById('signup-password').value;
+                const confirmPassword = document.getElementById('signup-confirm-password').value;
+                const errorDiv = document.getElementById('signup-error');
+
+                if (password !== confirmPassword) {
+                    errorDiv.textContent = 'Passwords do not match';
+                    errorDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const result = await signUpUser(email, password, name);
+                if (!result.success) {
+                    errorDiv.textContent = result.error;
+                    errorDiv.classList.remove('hidden');
+                } else {
+                    // Clear form and hide error
+                    this.reset();
+                    errorDiv.classList.add('hidden');
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.showMobileMenu = function() { // Made global for onclick
+            mobileMenu.classList.remove('-translate-x-full');
+        };
+
+        window.hideMobileMenu = function() { // Made global for onclick
+            mobileMenu.classList.add('-translate-x-full');
+        };
+
+        mobileMenuButton.addEventListener('click', showMobileMenu);
+        closeMobileMenuButton.addEventListener('click', hideMobileMenu);
+
+        // Handle contact form submissions (for demo purposes, just logs to console)
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            console.log('Contact Form Submitted:', { name, email, message });
+            // In a real app, you'd send this to a backend service (e.g., Firebase Functions, email service)
+            const contactFeedbackDiv = document.createElement('p');
+            contactFeedbackDiv.className = 'text-green-600 mt-4 font-semibold';
+            contactFeedbackDiv.textContent = 'Thank you for your message! We will get back to you soon.';
+            this.parentNode.insertBefore(contactFeedbackDiv, this.nextSibling); // Insert after the form
+            this.reset(); // Clear the form
+            setTimeout(() => contactFeedbackDiv.remove(), 5000); // Remove feedback after 5 seconds
+        });
+
+        // Add event listener for "Book Consultation" button to scroll to consultation section
+        document.querySelectorAll('.btn-secondary').forEach(button => {
+            if (button.textContent.includes('Consultation')) {
+                button.addEventListener('click', function() {
+                    document.querySelector('#consultation').scrollIntoView({ behavior: 'smooth' });
+                });
+            } else {
+                // For other service buttons, show the order modal
+                button.addEventListener('click', function() {
+                    showOrderModal();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
